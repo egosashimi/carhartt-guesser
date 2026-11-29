@@ -1,6 +1,6 @@
 // "Jacket" mode: identify today's mystery jacket by name or style number.
 import { JACKETS } from "./jackets.js";
-import { illustration } from "./art.js";
+import { renderProductImage, hasPhoto, submitPhotoLink } from "./photos.js";
 import { productIndexFor, recordResult, liveStreak, emptyStats } from "./daily.js";
 import {
   JACKET_MAX_GUESSES, JACKET_SEED, compareJackets, searchJackets, resolveGuess, jacketShareText,
@@ -27,8 +27,11 @@ const isOver = () => isWon() || game.guesses.length >= JACKET_MAX_GUESSES;
 // ---------- Rendering ----------
 function renderMystery() {
   const over = isOver();
-  $("jacket-art").innerHTML = illustration(answer.art, answer.color.hex);
-  $("jacket-art").classList.toggle("silhouette", !over);
+  const art = $("jacket-art");
+  renderProductImage(art, answer, { showSource: over, alt: over ? answer.name : "The mystery jacket" });
+  // Illustrations start as a silhouette; photos start blurred and sharpen with each guess.
+  art.classList.toggle("silhouette", !over && !hasPhoto(answer));
+  art.dataset.blur = over || !hasPhoto(answer) ? "0" : String(JACKET_MAX_GUESSES - game.guesses.length);
   $("jacket-swatch").hidden = !over;
   $("jacket-sku").hidden = !over;
   if (over) {
@@ -37,6 +40,11 @@ function renderMystery() {
     $("jacket-sku").textContent = `Style #${answer.sku}`;
     $("mystery-title").textContent = answer.name;
     $("mystery-hint").hidden = true;
+    // Only offer the submit link once the answer is out: its URL names the jacket.
+    const cta = $("photo-cta");
+    cta.innerHTML = "";
+    cta.append(submitPhotoLink(`${answer.name} (#${answer.sku})`, answer));
+    cta.hidden = false;
   }
   $("puzzle-label").textContent = practice ? `Practice · Jacket #${puzzle}` : `Daily jacket #${puzzle}`;
 }

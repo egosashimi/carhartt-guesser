@@ -34,6 +34,20 @@ two modes have separate stats and streaks.
 
 Both games change at midnight, your local time. Puzzle #1 is 2026-11-29.
 
+## Photos
+
+Products show an openly licensed photo when one exists, with the photographer's
+credit and license, and fall back to an illustration otherwise. Every product
+card has an **"Own this? Submit a photo"** link. It opens a prefilled GitHub
+issue form (`.github/ISSUE_TEMPLATE/photo.yml`) where players upload their own
+photo and license it under CC BY 4.0. Submitting needs a GitHub account. In
+Jacket mode the link only appears after the game ends, because it names the
+answer.
+
+As of launch, no product has a photo. Wikimedia Commons has no Carhartt photos
+that can be matched to a specific product. See [`photos/README.md`](photos/README.md)
+for how to accept a submission.
+
 ## Running it
 
 It's a static site with no build step. ES modules need to be served over HTTP,
@@ -69,7 +83,9 @@ saved separately and never count toward your stats or streak.
 | `js/jackets.js` | **Jacket-mode catalog**: style numbers and attributes |
 | `js/daily.js` | Shared pure logic: daily pick, price grading, stats, share text |
 | `js/jacket-logic.js` | Jacket-mode pure logic: attribute comparison, search, share text |
-| `js/art.js` | Original SVG illustrations per product category, tinted to each colorway |
+| `js/art.js` | Fallback SVG illustrations per product category, tinted to each colorway |
+| `js/photos.js`, `js/config.js` | Photo display with attribution, submit-a-photo link, accepted licenses |
+| `photos/` | Product photo files, plus how to add them |
 | `js/ui.js` | Shared browser helpers: storage, toasts, dialogs, countdown, clipboard |
 | `js/price.js`, `js/jacket.js` | Page controllers for each mode |
 | `tests/` | `node --test` unit tests |

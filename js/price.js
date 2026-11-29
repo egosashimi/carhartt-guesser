@@ -1,6 +1,6 @@
 // "Price" mode: guess today's product's list price.
 import { PRODUCTS } from "./data.js";
-import { illustration } from "./art.js";
+import { renderProductImage, submitPhotoLink } from "./photos.js";
 import {
   MAX_GUESSES, productIndexFor, grade, parseGuess, formatPrice,
   shareText, recordResult, liveStreak, emptyStats,
@@ -22,7 +22,8 @@ const isOver = () => isWon() || game.guesses.length >= MAX_GUESSES;
 
 // ---------- Rendering ----------
 function renderProduct() {
-  $("product-art").innerHTML = illustration(product.art, product.color.hex);
+  renderProductImage($("product-art"), product, { alt: product.name });
+  $("photo-cta").append(submitPhotoLink(product.name, product));
   $("product-type").textContent = product.type;
   $("product-color").textContent = product.color.name;
   $("swatch-dot").style.background = product.color.hex;

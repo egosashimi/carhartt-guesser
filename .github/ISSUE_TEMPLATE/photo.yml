@@ -1,0 +1,47 @@
+name: Submit a product photo
+description: Share your own photo of a Carhartt product so it can appear in the game.
+title: "Photo: "
+labels: ["photo-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping! Photos you submit are shown in the game with your name and
+        the license below. A few tips for a good game photo:
+        - The product is the main subject, on a plain background, well lit.
+        - Lay it flat or hang it up. No faces, please.
+        - Avoid showing the style tag or price tag. That would give away the answer!
+  - type: input
+    id: product
+    attributes:
+      label: Product
+      description: Which product is this? (Filled in for you if you came from the game.)
+      placeholder: "Relaxed Fit Duck Blanket-Lined Detroit Jacket (#103828)"
+    validations:
+      required: true
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo
+      description: Drag and drop your photo here (JPG or PNG). One product per submission.
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: How should we credit you? A name or handle, shown next to the photo.
+      placeholder: "Jane Doe"
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Permission
+      options:
+        - label: I took this photo myself (it is not from a store, catalog or someone else's post).
+          required: true
+        - label: I license this photo under Creative Commons Attribution 4.0 (CC BY 4.0), so it can be used in this game and anywhere else with credit.
+          required: true
+        - label: The photo shows no people's faces or personal information.
+          required: true
