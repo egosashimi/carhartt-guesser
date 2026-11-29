@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carhartt Guesser</title>
+  <meta name="description" content="A daily game: guess the price of today's Carhartt product in six tries.">
+  <meta name="theme-color" content="#9c6531">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="help-btn" aria-label="How to play">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.8v.6"/><circle cx="12" cy="17" r=".6" class="dot"/></svg>
+    </button>
+    <div class="brand">
+      <h1>Carhartt <span>Guesser</span></h1>
+      <p class="subtitle" id="puzzle-label">Daily price challenge</p>
+    </div>
+    <button class="icon-btn" id="stats-btn" aria-label="Statistics">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="product" aria-labelledby="product-name">
+      <div class="art" id="product-art"></div>
+      <div class="product-info">
+        <div class="meta">
+          <span class="tag" id="product-type"></span>
+          <span class="swatch"><i id="swatch-dot"></i><span id="product-color"></span></span>
+        </div>
+        <h2 id="product-name"></h2>
+        <ol class="clues" id="clues" aria-label="Clues"></ol>
+      </div>
+    </section>
+
+    <section class="board" aria-label="Your guesses">
+      <ol id="guesses"></ol>
+    </section>
+
+    <form class="guess-form" id="guess-form" autocomplete="off">
+      <label class="sr-only" for="guess-input">Your price guess in US dollars</label>
+      <div class="input-wrap">
+        <span aria-hidden="true">$</span>
+        <input id="guess-input" inputmode="decimal" placeholder="0.00" maxlength="10" required>
+      </div>
+      <button type="submit" class="primary">Guess</button>
+    </form>
+
+    <section class="result" id="result" hidden>
+      <p class="result-title" id="result-title"></p>
+      <p class="result-price">List price <strong id="result-price"></strong></p>
+      <div class="result-actions">
+        <button class="primary" id="share-btn" type="button">Share result</button>
+      </div>
+      <p class="countdown">Next product in <strong id="countdown">--:--:--</strong></p>
+    </section>
+  </main>
+
+  <footer>
+    Fan-made game. Not affiliated with or endorsed by Carhartt, Inc. Prices are approximate US list prices and may differ from current retail.
+  </footer>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <h2 id="help-title">How to play</h2>
+    <p>Every day there's one Carhartt product. Guess its US list price in <strong>6 tries</strong>.</p>
+    <ul class="legend">
+      <li><span class="pill win">✓</span> Within 5% of the price: you win.</li>
+      <li><span class="pill close">⬆</span> Within 25%: close. The arrow says go higher or lower.</li>
+      <li><span class="pill far">⬇</span> More than 25% off. Follow the arrow.</li>
+    </ul>
+    <p>Each miss unlocks another clue about the product.</p>
+    <p class="muted">A new product drops at midnight, your local time.</p>
+  </dialog>
+
+  <dialog id="stats-dialog" aria-labelledby="stats-title">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <h2 id="stats-title">Statistics</h2>
+    <div class="stat-grid" id="stat-grid"></div>
+    <h3>Guess distribution</h3>
+    <div class="dist" id="dist"></div>
+    <div class="stats-footer" id="stats-footer"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

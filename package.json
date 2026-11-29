@@ -1,0 +1,11 @@
+{
+  "name": "carhartt-guesser",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A daily game: guess the price of today's Carhartt product in six tries.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test"
+  }
+}
