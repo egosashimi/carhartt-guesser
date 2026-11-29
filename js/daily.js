@@ -8,7 +8,7 @@ export const CLOSE_TOLERANCE = 0.25; // within 25% is "close"
 // so the puzzle rolls over at their midnight.
 const LAUNCH = Date.UTC(2026, 10, 29); // 2026-11-29
 const DAY_MS = 86_400_000;
-const SEED = 0xca77a7;
+export const SEED = 0xca77a7;
 
 export function dayIndexFor(date = new Date()) {
   const local = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
@@ -40,12 +40,12 @@ function shuffledOrder(n, seed) {
 // Walk through the catalog in a shuffled order; every full pass through the
 // catalog ("cycle") uses a fresh shuffle so the sequence doesn't repeat.
 // The first product of a new cycle is never the last product of the previous.
-export function productIndexFor(dayIndex, count) {
+export function productIndexFor(dayIndex, count, seed = SEED) {
   const cycle = Math.floor(dayIndex / count);
   const pos = dayIndex % count;
-  const order = shuffledOrder(count, SEED + cycle);
+  const order = shuffledOrder(count, seed + cycle);
   if (cycle > 0 && count > 1) {
-    const prev = shuffledOrder(count, SEED + cycle - 1);
+    const prev = shuffledOrder(count, seed + cycle - 1);
     if (order[0] === prev[count - 1]) [order[0], order[1]] = [order[1], order[0]];
   }
   return order[pos];

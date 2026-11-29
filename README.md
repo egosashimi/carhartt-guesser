@@ -1,7 +1,13 @@
 # Carhartt Guesser
 
-A daily price-guessing game for Carhartt workwear. Every day everyone gets the
-same product, and you have **six tries** to guess its US list price.
+Two daily guessing games for Carhartt workwear. Every day everyone gets the same
+puzzle, with **six tries** to solve it.
+
+## Modes
+
+### Price (`index.html`)
+
+Guess the US list price of today's product.
 
 - **Within 5%** of the price is a win.
 - **Within 25%** shows as *close*, with an arrow telling you to go higher or lower.
@@ -9,7 +15,24 @@ same product, and you have **six tries** to guess its US list price.
 - Stats, streaks and a guess distribution are saved in your browser, and you can
   share an emoji summary of your game (no spoilers).
 
-The puzzle changes at midnight, your local time. Puzzle #1 is 2026-11-29.
+### Jacket (`jacket.html`)
+
+Name today's mystery jacket, or type its **style number** (e.g. `103828`,
+`J131`). The search box suggests matches as you type. Each guess is compared to
+the mystery jacket on seven attributes:
+
+| Tile | Green | Yellow |
+| --- | --- | --- |
+| Line (Core, Montana, Full Swing…) | same | — |
+| Shell | same | both are duck canvas |
+| Lining, Hood, Fit | same | — |
+| Warmth rating (1–4) | same | off by one (arrow points to the answer) |
+| Price | same | within 20% (arrow points to the answer) |
+
+The jacket starts as a silhouette and is revealed when the game ends. The
+two modes have separate stats and streaks.
+
+Both games change at midnight, your local time. Puzzle #1 is 2026-11-29.
 
 ## Running it
 
@@ -34,18 +57,21 @@ That's it; there's nothing to build.
 
 ## Practice / testing other days
 
-Add `?day=N` to the URL to play puzzle #N, e.g. `/?day=12`. Practice games are
+Add `?day=N` to the URL to play puzzle #N, e.g. `/?day=12` or `/jacket.html?day=3`. Practice games are
 saved separately and never count toward your stats or streak.
 
 ## Project layout
 
 | File | What it does |
 | --- | --- |
-| `index.html`, `style.css` | Page and styles (light and dark themes) |
-| `js/data.js` | **Product catalog**: names, prices, colors, clues |
-| `js/daily.js` | Pure game logic: daily product pick, grading, stats, share text |
+| `index.html`, `jacket.html`, `style.css` | The two game pages and shared styles (light and dark themes) |
+| `js/data.js` | **Price-mode catalog**: names, prices, colors, clues |
+| `js/jackets.js` | **Jacket-mode catalog**: style numbers and attributes |
+| `js/daily.js` | Shared pure logic: daily pick, price grading, stats, share text |
+| `js/jacket-logic.js` | Jacket-mode pure logic: attribute comparison, search, share text |
 | `js/art.js` | Original SVG illustrations per product category, tinted to each colorway |
-| `js/main.js` | DOM wiring, storage, dialogs, sharing |
+| `js/ui.js` | Shared browser helpers: storage, toasts, dialogs, countdown, clipboard |
+| `js/price.js`, `js/jacket.js` | Page controllers for each mode |
 | `tests/` | `node --test` unit tests |
 
 ## Adding or updating products
@@ -56,9 +82,16 @@ Edit `js/data.js`. Each product needs a unique `id`, a `price`, a `color`, 3–5
 `shorts`, `bib`, `coverall`, `backpack`, `gloves`, `socks`, `boot`). Run
 `npm test` afterwards; it checks every entry.
 
+For jackets, edit `js/jackets.js`. Attribute values must come from the
+vocabulary listed at the top of that file (the tests enforce it). No two jackets
+may have identical tiles, or players couldn't tell them apart.
+
 > **Note:** prices are approximate list prices and drift over time. Check them
 > against carhartt.com before you rely on them. The 5% win window absorbs small
 > differences.
+
+In `js/jackets.js`, a comment on each entry says which facts were checked
+against Carhartt and retailer listings and which are estimates.
 
 The daily order is a seeded shuffle of the catalog, so **adding, removing or
 reordering products reshuffles which product lands on which day**, past puzzles

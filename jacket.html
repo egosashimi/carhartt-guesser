@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jacket Guesser</title>
+  <meta name="description" content="A daily game: name today's mystery Carhartt jacket, or its style number, in six tries.">
+  <meta name="theme-color" content="#9c6531">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/jacket.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="help-btn" aria-label="How to play">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.8v.6"/><circle cx="12" cy="17" r=".6" class="dot"/></svg>
+    </button>
+    <div class="brand">
+      <h1>Carhartt <span>Guesser</span></h1>
+      <p class="subtitle" id="puzzle-label">Daily jacket challenge</p>
+    </div>
+    <button class="icon-btn" id="stats-btn" aria-label="Statistics">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>
+    </button>
+  </header>
+  <nav class="modes" aria-label="Game mode">
+    <a href="./">Price</a>
+    <a href="jacket.html" aria-current="page">Jacket</a>
+  </nav>
+
+  <main>
+    <section class="product mystery" aria-labelledby="mystery-title">
+      <div class="art silhouette" id="jacket-art"></div>
+      <div class="product-info">
+        <div class="meta">
+          <span class="tag">Outerwear</span>
+          <span class="swatch" id="jacket-swatch" hidden><i id="swatch-dot"></i><span id="jacket-color"></span></span>
+          <span class="tag sku" id="jacket-sku" hidden></span>
+        </div>
+        <h2 id="mystery-title">Which jacket is this?</h2>
+        <p class="hint" id="mystery-hint">Name it, or type its style number. Every guess shows how close you are.</p>
+      </div>
+    </section>
+
+    <form class="guess-form combo" id="guess-form" autocomplete="off">
+      <label class="sr-only" for="guess-input">Jacket name or style number</label>
+      <div class="input-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="guess-input" placeholder="Detroit, Active Jac, 103828…" role="combobox"
+               aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
+      </div>
+      <button type="submit" class="primary">Guess</button>
+      <ul class="suggestions" id="suggestions" role="listbox" aria-label="Matching jackets" hidden></ul>
+    </form>
+    <p class="guess-count" id="guess-count"></p>
+
+    <section class="result" id="result" hidden>
+      <p class="result-title" id="result-title"></p>
+      <p class="result-price">It was the <strong id="result-name"></strong></p>
+      <div class="result-actions">
+        <button class="primary" id="share-btn" type="button">Share result</button>
+      </div>
+      <p class="countdown">Next jacket in <strong id="countdown">--:--:--</strong></p>
+    </section>
+
+    <section aria-label="Your guesses">
+      <ol class="jacket-guesses" id="guesses" reversed></ol>
+    </section>
+  </main>
+
+  <footer>
+    Fan-made game. Not affiliated with or endorsed by Carhartt, Inc. Specs and prices are approximate and may differ from current retail.
+  </footer>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <h2 id="help-title">How to play</h2>
+    <p>One mystery Carhartt jacket a day. Name it, or its <strong>style number</strong>, in <strong>6 tries</strong>.</p>
+    <p>Each guess compares your jacket to the mystery one: line, shell, lining, hood, fit, warmth rating and price.</p>
+    <ul class="legend">
+      <li><span class="tile-key match"></span> Same as the mystery jacket.</li>
+      <li><span class="tile-key close"></span> Close: same fabric family, warmth within 1, or price within 20%.</li>
+      <li><span class="tile-key miss"></span> Not a match. Arrows point toward the answer.</li>
+    </ul>
+    <p class="muted">The silhouette is your first clue. A new jacket drops at midnight, your local time.</p>
+  </dialog>
+
+  <dialog id="stats-dialog" aria-labelledby="stats-title">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <h2 id="stats-title">Statistics</h2>
+    <div class="stat-grid" id="stat-grid"></div>
+    <h3>Guess distribution</h3>
+    <div class="dist" id="dist"></div>
+    <div class="stats-footer" id="stats-footer"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
